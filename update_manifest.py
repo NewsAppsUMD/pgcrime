@@ -17,7 +17,7 @@ def update_manifest():
     # Find all JSON files (excluding manifest itself and derived files)
     json_files = sorted([
         f.name for f in data_dir.glob('*.json')
-        if f.name not in ('manifest.json', 'timeseries.json')
+        if f.name not in ('manifest.json', 'timeseries.json', 'alerts.json')
     ], reverse=True)
 
     if not json_files:

@@ -193,6 +193,43 @@ crime_types = Counter(i["incident_type"] for i in incidents)
 print(f"Most common crimes: {crime_types.most_common(5)}")
 ```
 
+### Spike detection
+
+`detect_spikes.py` runs after `build_timeseries.py` in the daily workflow and
+writes `data/json/alerts.json`. For each offense it compares:
+
+- the last **7 days** with the average week over the 8 weeks before them, and
+- the last **28 days** with the average 28 days over the 16 weeks before them.
+
+A count that would happen less than 1% of the time if nothing had changed is a
+**spike**; under 5% is **elevated**. Categories that swing more than chance
+(most property crimes) get a negative binomial test instead of Poisson, so
+they don't flag constantly. Offenses averaging under about 2 a week (murder,
+DV shootings, carjacking) aren't tested; their raw counts are listed instead.
+The 7-day window catches sudden jumps; the 28-day window catches rises that
+persist. How big a rise each needs depends on how much a category normally
+varies, measured from its own history. Seasonal drift counts as normal
+variation, so categories with strong seasonal swings need bigger rises to be
+flagged over 28 days. Each window's `dispersion` in `alerts.json` shows this
+(1.0 = pure chance).
+
+Things to keep in mind:
+
+- Recent days are undercounted until later reports fill them in, so results
+  are provisional and a recent spike is, if anything, understated.
+- Windows that include a holiday are marked; domestic violence in particular
+  clusters around holidays and weekends.
+- Sub-categories carry a `parent`. `DV Assault (No Weapon)` is most of
+  `Domestic Violence`, so alerts for both usually describe the same incidents.
+- A flag is a reason to ask questions, not a finding.
+
+See what the script would have said on an earlier date, using only the reports
+available then:
+
+```bash
+python3 detect_spikes.py --as-of 2026-07-27 --no-write
+```
+
 ## Contributing
 
 When making changes:

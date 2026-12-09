@@ -18,7 +18,7 @@ def build_timeseries():
 
     report_files = sorted(
         f for f in data_dir.glob('*.json')
-        if f.name not in ('manifest.json', 'timeseries.json')
+        if f.name not in ('manifest.json', 'timeseries.json', 'alerts.json')
     )
 
     dates = []

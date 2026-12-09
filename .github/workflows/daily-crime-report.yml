@@ -47,6 +47,10 @@ jobs:
         run: |
           python3 build_timeseries.py
 
+      - name: Detect spikes
+        run: |
+          python3 detect_spikes.py
+
       - name: Copy data to docs for GitHub Pages
         run: |
           mkdir -p docs/data/json

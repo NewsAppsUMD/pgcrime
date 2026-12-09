@@ -1,0 +1,1213 @@
+{
+  "generated_at": "2026-12-09T19:51:37.607528+00:00",
+  "as_of": "2026-12-08",
+  "last_report": "2026-12-08",
+  "provisional": true,
+  "method": {
+    "windows": [
+      {
+        "days": 7,
+        "baseline_days": 56
+      },
+      {
+        "days": 28,
+        "baseline_days": 112
+      }
+    ],
+    "spike_p": 0.01,
+    "elevated_p": 0.05,
+    "min_daily_rate": 0.3,
+    "min_excess": 3,
+    "notes": [
+      "Counts for the most recent days usually rise as later reports fill them in, so recent windows are understated.",
+      "A flag means a count this high would be unlikely if nothing had changed. It is a reason to ask questions, not a finding.",
+      "Sub-categories carry a parent; alerts for a parent and a sub-category that makes up most of it usually reflect the same incidents."
+    ]
+  },
+  "alerts": [],
+  "categories": [
+    {
+      "offense_type": "Murder",
+      "parent": null,
+      "ytd_2026": 43,
+      "ytd_2025": 57,
+      "daily_rate": 0.12,
+      "method": "counts only (too rare to test)",
+      "windows": [
+        {
+          "days": 7,
+          "end": "2026-12-08",
+          "start": "2026-12-02",
+          "observed": 1
+        },
+        {
+          "days": 28,
+          "end": "2026-12-08",
+          "start": "2026-11-11",
+          "observed": 4
+        }
+      ]
+    },
+    {
+      "offense_type": "Sex Offense",
+      "parent": null,
+      "ytd_2026": 248,
+      "ytd_2025": 271,
+      "daily_rate": 0.58,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 4,
+          "expected": 4.4,
+          "level": null,
+          "percent_change": -8.6,
+          "dispersion": 1.93,
+          "test": "negative binomial",
+          "p_value": 0.55829,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 21,
+          "expected": 15.0,
+          "level": null,
+          "percent_change": 40.0,
+          "dispersion": 1.94,
+          "test": "negative binomial",
+          "p_value": 0.15206,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Rape",
+      "parent": "Sex Offense",
+      "ytd_2026": 138,
+      "ytd_2025": 145,
+      "daily_rate": 0.3,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 1,
+          "expected": 1.9,
+          "level": null,
+          "percent_change": -46.7,
+          "dispersion": 1.67,
+          "test": "negative binomial",
+          "p_value": 0.76167,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 5,
+          "expected": 9.2,
+          "level": null,
+          "percent_change": -45.9,
+          "dispersion": 2.65,
+          "test": "negative binomial",
+          "p_value": 0.83838,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Fondling",
+      "parent": "Sex Offense",
+      "ytd_2026": 110,
+      "ytd_2025": 126,
+      "daily_rate": 0.28,
+      "method": "counts only (too rare to test)",
+      "windows": [
+        {
+          "days": 7,
+          "end": "2026-12-08",
+          "start": "2026-12-02",
+          "observed": 3
+        },
+        {
+          "days": 28,
+          "end": "2026-12-08",
+          "start": "2026-11-11",
+          "observed": 16
+        }
+      ]
+    },
+    {
+      "offense_type": "Robbery",
+      "parent": null,
+      "ytd_2026": 365,
+      "ytd_2025": 657,
+      "daily_rate": 1.11,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 9,
+          "expected": 8.5,
+          "level": null,
+          "percent_change": 5.9,
+          "dispersion": 1.48,
+          "test": "negative binomial",
+          "p_value": 0.46286,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 33,
+          "expected": 30.5,
+          "level": null,
+          "percent_change": 8.2,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.34891,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Commercial Robbery",
+      "parent": "Robbery",
+      "ytd_2026": 38,
+      "ytd_2025": 122,
+      "daily_rate": 0.06,
+      "method": "counts only (too rare to test)",
+      "windows": [
+        {
+          "days": 7,
+          "end": "2026-12-08",
+          "start": "2026-12-02",
+          "observed": 2
+        },
+        {
+          "days": 28,
+          "end": "2026-12-08",
+          "start": "2026-11-11",
+          "observed": 2
+        }
+      ]
+    },
+    {
+      "offense_type": "Residential Robbery",
+      "parent": "Robbery",
+      "ytd_2026": 4,
+      "ytd_2025": 20,
+      "daily_rate": 0.01,
+      "method": "counts only (too rare to test)",
+      "windows": [
+        {
+          "days": 7,
+          "end": "2026-12-08",
+          "start": "2026-12-02",
+          "observed": 1
+        },
+        {
+          "days": 28,
+          "end": "2026-12-08",
+          "start": "2026-11-11",
+          "observed": 1
+        }
+      ]
+    },
+    {
+      "offense_type": "Citizen Robbery",
+      "parent": "Robbery",
+      "ytd_2026": 261,
+      "ytd_2025": 375,
+      "daily_rate": 0.84,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 6,
+          "expected": 7.1,
+          "level": null,
+          "percent_change": -15.8,
+          "dispersion": 1.56,
+          "test": "negative binomial",
+          "p_value": 0.6575,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 29,
+          "expected": 22.0,
+          "level": null,
+          "percent_change": 31.8,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.08709,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Carjacking",
+      "parent": null,
+      "ytd_2026": 62,
+      "ytd_2025": 140,
+      "daily_rate": 0.2,
+      "method": "counts only (too rare to test)",
+      "windows": [
+        {
+          "days": 7,
+          "end": "2026-12-08",
+          "start": "2026-12-02",
+          "observed": 0
+        },
+        {
+          "days": 28,
+          "end": "2026-12-08",
+          "start": "2026-11-11",
+          "observed": 1
+        }
+      ]
+    },
+    {
+      "offense_type": "Assault",
+      "parent": null,
+      "ytd_2026": 1469,
+      "ytd_2025": 1566,
+      "daily_rate": 3.95,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 19,
+          "expected": 29.8,
+          "level": null,
+          "percent_change": -36.1,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.98558,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 103,
+          "expected": 112.5,
+          "level": null,
+          "percent_change": -8.4,
+          "dispersion": 1.78,
+          "test": "negative binomial",
+          "p_value": 0.75557,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Non-Fatal Shooting",
+      "parent": "Assault",
+      "ytd_2026": 126,
+      "ytd_2025": 167,
+      "daily_rate": 0.39,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 0,
+          "expected": 2.8,
+          "level": null,
+          "percent_change": -100.0,
+          "dispersion": 1.19,
+          "test": "negative binomial",
+          "p_value": 1.0,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 4,
+          "expected": 12.5,
+          "level": null,
+          "percent_change": -68.0,
+          "dispersion": 2.55,
+          "test": "negative binomial",
+          "p_value": 0.9752,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Assault (Other Weapon)",
+      "parent": "Assault",
+      "ytd_2026": 349,
+      "ytd_2025": 351,
+      "daily_rate": 0.98,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 5,
+          "expected": 7.8,
+          "level": null,
+          "percent_change": -35.5,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.88513,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 25,
+          "expected": 28.0,
+          "level": null,
+          "percent_change": -10.7,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.7401,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Assault (No Weapon)",
+      "parent": "Assault",
+      "ytd_2026": 994,
+      "ytd_2025": 1048,
+      "daily_rate": 2.59,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 14,
+          "expected": 19.2,
+          "level": null,
+          "percent_change": -27.3,
+          "dispersion": 1.16,
+          "test": "negative binomial",
+          "p_value": 0.89354,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 74,
+          "expected": 72.0,
+          "level": null,
+          "percent_change": 2.8,
+          "dispersion": 1.64,
+          "test": "negative binomial",
+          "p_value": 0.43163,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Domestic Violence",
+      "parent": null,
+      "ytd_2026": 1265,
+      "ytd_2025": 1128,
+      "daily_rate": 3.5,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 31,
+          "expected": 22.5,
+          "level": null,
+          "percent_change": 37.8,
+          "dispersion": 1.16,
+          "test": "negative binomial",
+          "p_value": 0.06513,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 92,
+          "expected": 99.5,
+          "level": null,
+          "percent_change": -7.5,
+          "dispersion": 3.22,
+          "test": "negative binomial",
+          "p_value": 0.6579,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "DV Non-Fatal Shooting",
+      "parent": "Domestic Violence",
+      "ytd_2026": 13,
+      "ytd_2025": 11,
+      "daily_rate": 0.05,
+      "method": "counts only (too rare to test)",
+      "windows": [
+        {
+          "days": 7,
+          "end": "2026-12-08",
+          "start": "2026-12-02",
+          "observed": 1
+        },
+        {
+          "days": 28,
+          "end": "2026-12-08",
+          "start": "2026-11-11",
+          "observed": 1
+        }
+      ]
+    },
+    {
+      "offense_type": "DV Assault (Other Weapon)",
+      "parent": "Domestic Violence",
+      "ytd_2026": 137,
+      "ytd_2025": 144,
+      "daily_rate": 0.38,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 3,
+          "expected": 2.0,
+          "level": null,
+          "percent_change": 50.0,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.32332,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 5,
+          "expected": 12.0,
+          "level": null,
+          "percent_change": -58.3,
+          "dispersion": 1.46,
+          "test": "negative binomial",
+          "p_value": 0.98021,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "DV Assault (No Weapon)",
+      "parent": "Domestic Violence",
+      "ytd_2026": 1115,
+      "ytd_2025": 973,
+      "daily_rate": 3.07,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 27,
+          "expected": 20.4,
+          "level": null,
+          "percent_change": 32.5,
+          "dispersion": 1.05,
+          "test": "negative binomial",
+          "p_value": 0.09693,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 86,
+          "expected": 86.0,
+          "level": null,
+          "percent_change": 0.0,
+          "dispersion": 2.81,
+          "test": "negative binomial",
+          "p_value": 0.49306,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Violent Crime Total",
+      "parent": null,
+      "ytd_2026": 3390,
+      "ytd_2025": 3679,
+      "daily_rate": 9.26,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 64,
+          "expected": 66.4,
+          "level": null,
+          "percent_change": -3.6,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.63113,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 253,
+          "expected": 260.8,
+          "level": null,
+          "percent_change": -3.0,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.69261,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Burglary",
+      "parent": null,
+      "ytd_2026": 648,
+      "ytd_2025": 847,
+      "daily_rate": 1.74,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 7,
+          "expected": 12.5,
+          "level": null,
+          "percent_change": -44.0,
+          "dispersion": 1.48,
+          "test": "negative binomial",
+          "p_value": 0.93387,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 38,
+          "expected": 51.5,
+          "level": null,
+          "percent_change": -26.2,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.97865,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Commercial Burglary",
+      "parent": "Burglary",
+      "ytd_2026": 261,
+      "ytd_2025": 368,
+      "daily_rate": 0.79,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 3,
+          "expected": 6.9,
+          "level": null,
+          "percent_change": -56.4,
+          "dispersion": 1.69,
+          "test": "negative binomial",
+          "p_value": 0.92396,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 15,
+          "expected": 24.0,
+          "level": null,
+          "percent_change": -37.5,
+          "dispersion": 2.33,
+          "test": "negative binomial",
+          "p_value": 0.91124,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Residential Burglary",
+      "parent": "Burglary",
+      "ytd_2026": 375,
+      "ytd_2025": 467,
+      "daily_rate": 0.91,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 4,
+          "expected": 5.4,
+          "level": null,
+          "percent_change": -25.6,
+          "dispersion": 1.46,
+          "test": "negative binomial",
+          "p_value": 0.72842,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 21,
+          "expected": 26.8,
+          "level": null,
+          "percent_change": -21.5,
+          "dispersion": 1.1,
+          "test": "negative binomial",
+          "p_value": 0.87913,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Other Burglary",
+      "parent": "Burglary",
+      "ytd_2026": 12,
+      "ytd_2025": 12,
+      "daily_rate": 0.04,
+      "method": "counts only (too rare to test)",
+      "windows": [
+        {
+          "days": 7,
+          "end": "2026-12-08",
+          "start": "2026-12-02",
+          "observed": 0
+        },
+        {
+          "days": 28,
+          "end": "2026-12-08",
+          "start": "2026-11-11",
+          "observed": 2
+        }
+      ]
+    },
+    {
+      "offense_type": "Larceny",
+      "parent": null,
+      "ytd_2026": 8334,
+      "ytd_2025": 9043,
+      "daily_rate": 23.04,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 139,
+          "expected": 166.1,
+          "level": null,
+          "percent_change": -16.3,
+          "dispersion": 2.36,
+          "test": "negative binomial",
+          "p_value": 0.92342,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 629,
+          "expected": 649.0,
+          "level": null,
+          "percent_change": -3.1,
+          "dispersion": 6.31,
+          "test": "negative binomial",
+          "p_value": 0.61527,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Theft from Auto",
+      "parent": "Larceny",
+      "ytd_2026": 4121,
+      "ytd_2025": 5291,
+      "daily_rate": 11.98,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 64,
+          "expected": 87.5,
+          "level": null,
+          "percent_change": -26.9,
+          "dispersion": 3.8,
+          "test": "negative binomial",
+          "p_value": 0.91571,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 309,
+          "expected": 342.0,
+          "level": null,
+          "percent_change": -9.6,
+          "dispersion": 11.3,
+          "test": "negative binomial",
+          "p_value": 0.69083,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Other Theft",
+      "parent": "Larceny",
+      "ytd_2026": 4213,
+      "ytd_2025": 3752,
+      "daily_rate": 11.06,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 75,
+          "expected": 78.6,
+          "level": null,
+          "percent_change": -4.6,
+          "dispersion": 1.86,
+          "test": "negative binomial",
+          "p_value": 0.62073,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 320,
+          "expected": 307.0,
+          "level": null,
+          "percent_change": 4.2,
+          "dispersion": 2.76,
+          "test": "negative binomial",
+          "p_value": 0.32606,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Stolen Vehicle",
+      "parent": null,
+      "ytd_2026": 3447,
+      "ytd_2025": 4404,
+      "daily_rate": 9.29,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 50,
+          "expected": 63.1,
+          "level": null,
+          "percent_change": -20.8,
+          "dispersion": 1.82,
+          "test": "negative binomial",
+          "p_value": 0.90396,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 244,
+          "expected": 264.0,
+          "level": null,
+          "percent_change": -7.6,
+          "dispersion": 2.28,
+          "test": "negative binomial",
+          "p_value": 0.79665,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Property Crime Total",
+      "parent": null,
+      "ytd_2026": 12429,
+      "ytd_2025": 14294,
+      "daily_rate": 34.06,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 196,
+          "expected": 241.8,
+          "level": null,
+          "percent_change": -18.9,
+          "dispersion": 1.92,
+          "test": "negative binomial",
+          "p_value": 0.98738,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 911,
+          "expected": 964.5,
+          "level": null,
+          "percent_change": -5.5,
+          "dispersion": 5.22,
+          "test": "negative binomial",
+          "p_value": 0.77389,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    },
+    {
+      "offense_type": "Total Crime",
+      "parent": null,
+      "ytd_2026": 15819,
+      "ytd_2025": 17973,
+      "daily_rate": 43.32,
+      "windows": [
+        {
+          "days": 7,
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "baseline_start": "2026-10-07",
+          "baseline_end": "2026-12-01",
+          "observed": 260,
+          "expected": 308.1,
+          "level": null,
+          "percent_change": -15.6,
+          "dispersion": 1.68,
+          "test": "negative binomial",
+          "p_value": 0.98615,
+          "holidays": []
+        },
+        {
+          "days": 28,
+          "start": "2026-11-11",
+          "end": "2026-12-08",
+          "baseline_start": "2026-07-22",
+          "baseline_end": "2026-11-10",
+          "observed": 1164,
+          "expected": 1225.2,
+          "level": null,
+          "percent_change": -5.0,
+          "dispersion": 4.61,
+          "test": "negative binomial",
+          "p_value": 0.79286,
+          "holidays": [
+            {
+              "date": "2026-11-11",
+              "name": "Veterans Day"
+            },
+            {
+              "date": "2026-11-26",
+              "name": "Thanksgiving"
+            }
+          ]
+        }
+      ],
+      "method": "tested"
+    }
+  ]
+}
