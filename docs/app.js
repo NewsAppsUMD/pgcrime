@@ -441,29 +441,22 @@ class CrimeDashboard {
     // always, then the biggest year-to-date changes. Ranking by raw percent
     // change would favor tiny categories (4 vs. 20 is -80%), so each change
     // is weighted by volume: (this year - last year) / sqrt(last year). At the
-    // same percent change, a category with more incidents ranks higher. Only
-    // one category per family (a parent and its sub-categories) is shown.
+    // same percent change, a category with more incidents ranks higher.
+    // Sub-categories aren't ranked: each family is represented by its parent
+    // (Domestic Violence, not DV Assault (No Weapon)), ranked on its own change.
     pickTopCategories(count = 6) {
         const rows = this.getOffenseRows();
-        const family = name => PARENTS[name] || name;
         const pinned = ['Total Crime', 'Murder'];
-        const usedFamilies = new Set(pinned.map(family));
 
         const ranked = rows
             .filter(s => !TOTAL_ROWS.has(s.offense_type) && !pinned.includes(s.offense_type))
+            .filter(s => !PARENTS[s.offense_type])
             .filter(s => s.ytd_2025 >= 10 || s.ytd_2026 >= 10)
             .map(s => ({ stat: s, score: Math.abs(s.ytd_2026 - s.ytd_2025) / Math.sqrt(Math.max(s.ytd_2025, 1)) }))
             .sort((a, b) => b.score - a.score);
 
         const picked = pinned.map(name => rows.find(s => s.offense_type === name)).filter(Boolean);
-        for (const { stat } of ranked) {
-            if (picked.length >= pinned.length + count) break;
-            const fam = family(stat.offense_type);
-            if (usedFamilies.has(fam)) continue;
-            usedFamilies.add(fam);
-            picked.push(stat);
-        }
-        return picked;
+        return picked.concat(ranked.slice(0, count).map(r => r.stat));
     }
 
     changeClass(cur, prev) {
