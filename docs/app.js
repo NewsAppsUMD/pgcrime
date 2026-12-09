@@ -1,5 +1,49 @@
 // Crime Statistics Dashboard Application
 
+// Chart colors (validated for color-blind separation). The current period is
+// always blue and the comparison period orange; series lines use a fixed order.
+const COLORS = {
+    current: '#257de0',
+    previous: '#f47230',
+    total: '#257de0',
+    violent: '#f47230',
+    property: '#00b894',
+    grid: '#e6e6e6',
+    text: '#5c5c5c',
+};
+
+// Parent of each sub-category, as laid out in the county's report.
+const PARENTS = {
+    'Rape': 'Sex Offense', 'Fondling': 'Sex Offense',
+    'Commercial Robbery': 'Robbery', 'Residential Robbery': 'Robbery', 'Citizen Robbery': 'Robbery',
+    'Non-Fatal Shooting': 'Assault', 'Assault (Other Weapon)': 'Assault', 'Assault (No Weapon)': 'Assault',
+    'DV Non-Fatal Shooting': 'Domestic Violence', 'DV Assault (Other Weapon)': 'Domestic Violence',
+    'DV Assault (No Weapon)': 'Domestic Violence',
+    'Commercial Burglary': 'Burglary', 'Residential Burglary': 'Burglary', 'Other Burglary': 'Burglary',
+    'Theft from Auto': 'Larceny', 'Other Theft': 'Larceny',
+};
+const TOTAL_ROWS = new Set(['Total Crime', 'Violent Crime Total', 'Property Crime Total']);
+
+if (window.Chart) {
+    Chart.defaults.font.family = "'PT Sans', 'Helvetica Neue', Arial, sans-serif";
+    Chart.defaults.font.size = 13;
+    Chart.defaults.color = COLORS.text;
+    Chart.defaults.borderColor = COLORS.grid;
+    Chart.defaults.plugins.legend.labels.boxWidth = 12;
+    Chart.defaults.plugins.legend.labels.boxHeight = 12;
+    Chart.defaults.plugins.legend.align = 'start';
+    Chart.defaults.plugins.tooltip.backgroundColor = '#ffffff';
+    Chart.defaults.plugins.tooltip.titleColor = '#1a1a1a';
+    Chart.defaults.plugins.tooltip.bodyColor = '#1a1a1a';
+    Chart.defaults.plugins.tooltip.borderColor = '#bdbdbd';
+    Chart.defaults.plugins.tooltip.borderWidth = 1;
+    Chart.defaults.elements.bar.borderRadius = 4;
+    Chart.defaults.elements.bar.borderWidth = 0;
+    Chart.defaults.elements.line.borderWidth = 2;
+    Chart.defaults.elements.point.radius = 0;
+    Chart.defaults.elements.point.hoverRadius = 5;
+}
+
 class CrimeDashboard {
     constructor() {
         this.data = null;
@@ -54,9 +98,8 @@ class CrimeDashboard {
 
     async showDate(dateStr) {
         await this.loadData(dateStr);
-        this.renderSummaryCards();
+        this.renderTopNumbers();
         this.renderTrendSummary();
-        this.renderNotableAlerts();
         this.updateCharts();
         const category = document.getElementById('categoryFilter').value;
         this.renderTable(category);
@@ -70,15 +113,12 @@ class CrimeDashboard {
     showNoDataMessage() {
         const lastUpdated = document.getElementById('lastUpdated');
         lastUpdated.innerHTML = `
-            <strong>⚠️ No data files found</strong><br>
-            Looking for JSON files at: ${this.dataPath}<br>
-            <small>Please ensure crime data JSON files exist in the data/json directory.</small>
+            <div class="error-message">
+                <strong>No data files found</strong><br>
+                Looking for JSON files at: ${this.dataPath}<br>
+                <small>Please ensure crime data JSON files exist in the data/json directory.</small>
+            </div>
         `;
-        lastUpdated.style.color = '#fee2e2';
-        lastUpdated.style.background = '#7f1d1d';
-        lastUpdated.style.padding = '1rem';
-        lastUpdated.style.borderRadius = '8px';
-        lastUpdated.style.marginTop = '1rem';
 
         console.error('No data files found at:', this.dataPath);
         console.log('Tried to load files with format: YYYYMMDD.json');
@@ -219,7 +259,7 @@ class CrimeDashboard {
             ? `last checked ${new Date(this.lastCheck).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`
             : 'checked daily';
 
-        return `<span class="staleness-warning">⚠️ No new report published in ${missingDays} day${missingDays === 1 ? '' : 's'} — the updater is still running (${checkedText}); the county has not posted a new PDF.</span>`;
+        return `<span class="staleness-warning">No new report published in ${missingDays} day${missingDays === 1 ? '' : 's'} — the updater is still running (${checkedText}); the county has not posted a new PDF.</span>`;
     }
 
     renderTrendSummary() {
@@ -232,83 +272,20 @@ class CrimeDashboard {
         const weekPct = Number(this.calculatePercentChange(total.seven_day_total, total.prev_seven_day_total));
         let weekText;
         if (total.seven_day_total === total.prev_seven_day_total) {
-            weekText = `held steady at ${total.seven_day_total} incidents`;
+            weekText = `held steady at ${this.fmt(total.seven_day_total)} incidents`;
         } else {
             const dir = total.seven_day_total > total.prev_seven_day_total ? 'up' : 'down';
-            weekText = `was ${dir} ${Math.abs(weekPct)}% from the prior week (${total.seven_day_total} vs ${total.prev_seven_day_total} incidents)`;
+            weekText = `was ${dir} ${Math.abs(weekPct)}% from the prior week (${this.fmt(total.seven_day_total)} vs. ${this.fmt(total.prev_seven_day_total)} incidents)`;
         }
 
         const ytdPct = Number(this.calculatePercentChange(total.ytd_2026, total.ytd_2025));
         const ytdDir = total.ytd_2026 >= total.ytd_2025 ? 'above' : 'below';
 
-        // Biggest week-over-week mover among main offense categories
-        const excluded = new Set(['Total Crime', 'Violent Crime Total', 'Property Crime Total', 'DCR Offense - NON-VIOLENT']);
-        const seen = new Set();
-        let mover = null;
-        for (const s of this.data.crime_statistics) {
-            if (excluded.has(s.offense_type) || seen.has(s.offense_type)) continue;
-            seen.add(s.offense_type);
-            if (Math.max(s.seven_day_total, s.prev_seven_day_total) < 3) continue;
-            const pct = Math.abs(Number(this.calculatePercentChange(s.seven_day_total, s.prev_seven_day_total)));
-            if (!mover || pct > mover.absPct) {
-                mover = { name: s.offense_type, cur: s.seven_day_total, prev: s.prev_seven_day_total, absPct: pct };
-            }
-        }
-
         const weekEnding = this.data.report_date
             ? new Date(this.data.report_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
             : '';
 
-        let html = `<strong>Week ending ${weekEnding}:</strong> total crime ${weekText}. Year to date, total crime is running ${Math.abs(ytdPct)}% ${ytdDir} 2025.`;
-        if (mover) {
-            const mDir = mover.cur >= mover.prev ? 'up' : 'down';
-            html += ` Biggest mover: <strong>${mover.name}</strong>, ${mDir} ${Math.round(mover.absPct)}% week over week (${mover.cur} vs ${mover.prev}).`;
-        }
-        el.innerHTML = html;
-    }
-
-    renderNotableAlerts() {
-        const el = document.getElementById('alertsStrip');
-        if (!el || !this.data) return;
-
-        // High-profile offenses always alert on any week-over-week change.
-        const alwaysAlert = new Set(['Murder', 'Non-Fatal Shooting', 'Carjacking', 'Robbery']);
-        // Sub-categories and totals are excluded to avoid duplicate noise.
-        const excluded = new Set([
-            'Total Crime', 'Violent Crime Total', 'Property Crime Total', 'DCR Offense - NON-VIOLENT',
-            'Commercial Robbery', 'Residential Robbery', 'Citizen Robbery',
-            'Commercial Burglary', 'Residential Burglary', 'Other Burglary',
-            'DV Non-Fatal Shooting', 'DV Assault (Other Weapon)', 'DV Assault (No Weapon)',
-            'Assault (Other Weapon)', 'Assault (No Weapon)', 'Fondling', 'Rape'
-        ]);
-
-        const seen = new Set();
-        const alerts = [];
-        for (const s of this.data.crime_statistics) {
-            if (excluded.has(s.offense_type) || seen.has(s.offense_type)) continue;
-            seen.add(s.offense_type);
-            const diff = s.seven_day_total - s.prev_seven_day_total;
-            if (diff === 0) continue;
-            const pct = Math.abs(Number(this.calculatePercentChange(s.seven_day_total, s.prev_seven_day_total)));
-            const significant = pct >= 25 && Math.max(s.seven_day_total, s.prev_seven_day_total) >= 5;
-            if (alwaysAlert.has(s.offense_type) || significant) {
-                alerts.push({ name: s.offense_type, diff, cur: s.seven_day_total, prev: s.prev_seven_day_total });
-            }
-        }
-
-        alerts.sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
-
-        if (alerts.length === 0) {
-            el.innerHTML = '';
-            el.style.display = 'none';
-            return;
-        }
-
-        el.style.display = 'flex';
-        el.innerHTML = alerts.slice(0, 6).map(a => {
-            const up = a.diff > 0;
-            return `<span class="alert-badge ${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${a.name}: ${a.prev} → ${a.cur}</span>`;
-        }).join('');
+        el.innerHTML = `<strong>Week ending ${weekEnding}:</strong> total crime ${weekText}. Year to date, total crime is running ${Math.abs(ytdPct)}% ${ytdDir} 2025.`;
     }
 
     renderHistoricalTrendChart() {
@@ -331,30 +308,21 @@ class CrimeDashboard {
                 datasets: [{
                     label: 'Total Crime',
                     data: getSeries('Total Crime'),
-                    borderColor: 'rgba(0, 61, 165, 1)',
-                    backgroundColor: 'rgba(0, 61, 165, 0.1)',
-                    borderWidth: 2,
-                    tension: 0.3,
-                    fill: true,
-                    pointRadius: 0
+                    borderColor: COLORS.total,
+                    backgroundColor: COLORS.total,
+                    tension: 0.2
                 }, {
                     label: 'Violent Crime',
                     data: getSeries('Violent Crime Total'),
-                    borderColor: 'rgba(220, 38, 38, 1)',
-                    backgroundColor: 'rgba(220, 38, 38, 0.08)',
-                    borderWidth: 2,
-                    tension: 0.3,
-                    fill: true,
-                    pointRadius: 0
+                    borderColor: COLORS.violent,
+                    backgroundColor: COLORS.violent,
+                    tension: 0.2
                 }, {
                     label: 'Property Crime',
                     data: getSeries('Property Crime Total'),
-                    borderColor: 'rgba(255, 184, 28, 1)',
-                    backgroundColor: 'rgba(255, 184, 28, 0.12)',
-                    borderWidth: 2,
-                    tension: 0.3,
-                    fill: true,
-                    pointRadius: 0
+                    borderColor: COLORS.property,
+                    backgroundColor: COLORS.property,
+                    tension: 0.2
                 }]
             },
             options: {
@@ -365,8 +333,8 @@ class CrimeDashboard {
                     tooltip: { mode: 'index', intersect: false }
                 },
                 scales: {
-                    y: { beginAtZero: true },
-                    x: { ticks: { maxTicksLimit: 16 } }
+                    y: { beginAtZero: true, border: { display: false } },
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } }
                 },
                 interaction: { mode: 'nearest', axis: 'x', intersect: false }
             }
@@ -454,90 +422,89 @@ class CrimeDashboard {
         );
     }
 
-    renderSummaryCards() {
-        if (!this.data) return;
+    fmt(n) {
+        return typeof n === 'number' ? n.toLocaleString('en-US') : n;
+    }
 
-        // Total Crime
-        const totalCrime = this.getStatByOffense('Total Crime');
-        if (totalCrime) {
-            const ytdPctChange = this.calculatePercentChange(totalCrime.ytd_2026, totalCrime.ytd_2025);
-            const weekPctChange = this.calculatePercentChange(totalCrime.seven_day_total, totalCrime.prev_seven_day_total);
-            document.getElementById('totalCrime7').innerHTML = this.formatCardValue(totalCrime.seven_day_total, totalCrime.prev_seven_day_total, weekPctChange);
-            document.getElementById('totalCrimeYTD').innerHTML = this.formatYTDComparison(totalCrime.ytd_2026, totalCrime.ytd_2025);
-            document.getElementById('totalCrimeChange').innerHTML = this.formatChange(totalCrime.ytd_2026 - totalCrime.ytd_2025, ytdPctChange);
-        }
+    // Unique, numeric offense rows (the county's report repeats a few rows and
+    // includes a header row the parser picks up).
+    getOffenseRows() {
+        const seen = new Set();
+        return this.data.crime_statistics.filter(s => {
+            if (typeof s.ytd_2026 !== 'number' || seen.has(s.offense_type)) return false;
+            seen.add(s.offense_type);
+            return true;
+        });
+    }
 
-        // Violent Crime
-        const violentCrime = this.getStatByOffense('Violent Crime Total');
-        if (violentCrime) {
-            const ytdPctChange = this.calculatePercentChange(violentCrime.ytd_2026, violentCrime.ytd_2025);
-            const weekPctChange = this.calculatePercentChange(violentCrime.seven_day_total, violentCrime.prev_seven_day_total);
-            document.getElementById('violentCrime7').innerHTML = this.formatCardValue(violentCrime.seven_day_total, violentCrime.prev_seven_day_total, weekPctChange);
-            document.getElementById('violentCrimeYTD').innerHTML = this.formatYTDComparison(violentCrime.ytd_2026, violentCrime.ytd_2025);
-            document.getElementById('violentCrimeChange').innerHTML = this.formatChange(violentCrime.ytd_2026 - violentCrime.ytd_2025, ytdPctChange);
-        }
+    // Pick the categories for the top of the page: total crime and murder
+    // always, then the biggest year-to-date changes. Ranking by raw percent
+    // change would favor tiny categories (4 vs. 20 is -80%), so each change
+    // is weighted by volume: (this year - last year) / sqrt(last year). At the
+    // same percent change, a category with more incidents ranks higher. Only
+    // one category per family (a parent and its sub-categories) is shown.
+    pickTopCategories(count = 6) {
+        const rows = this.getOffenseRows();
+        const family = name => PARENTS[name] || name;
+        const pinned = ['Total Crime', 'Murder'];
+        const usedFamilies = new Set(pinned.map(family));
 
-        // Property Crime
-        const propertyCrime = this.getStatByOffense('Property Crime Total');
-        if (propertyCrime) {
-            const ytdPctChange = this.calculatePercentChange(propertyCrime.ytd_2026, propertyCrime.ytd_2025);
-            const weekPctChange = this.calculatePercentChange(propertyCrime.seven_day_total, propertyCrime.prev_seven_day_total);
-            document.getElementById('propertyCrime7').innerHTML = this.formatCardValue(propertyCrime.seven_day_total, propertyCrime.prev_seven_day_total, weekPctChange);
-            document.getElementById('propertyCrimeYTD').innerHTML = this.formatYTDComparison(propertyCrime.ytd_2026, propertyCrime.ytd_2025);
-            document.getElementById('propertyCrimeChange').innerHTML = this.formatChange(propertyCrime.ytd_2026 - propertyCrime.ytd_2025, ytdPctChange);
-        }
+        const ranked = rows
+            .filter(s => !TOTAL_ROWS.has(s.offense_type) && !pinned.includes(s.offense_type))
+            .filter(s => s.ytd_2025 >= 10 || s.ytd_2026 >= 10)
+            .map(s => ({ stat: s, score: Math.abs(s.ytd_2026 - s.ytd_2025) / Math.sqrt(Math.max(s.ytd_2025, 1)) }))
+            .sort((a, b) => b.score - a.score);
 
-        // Homicides (Murder)
-        const homicides = this.getStatByOffense('Murder');
-        if (homicides) {
-            const ytdPctChange = this.calculatePercentChange(homicides.ytd_2026, homicides.ytd_2025);
-            const weekPctChange = this.calculatePercentChange(homicides.seven_day_total, homicides.prev_seven_day_total);
-            document.getElementById('homicide7').innerHTML = this.formatCardValue(homicides.seven_day_total, homicides.prev_seven_day_total, weekPctChange);
-            document.getElementById('homicideYTD').innerHTML = this.formatYTDComparison(homicides.ytd_2026, homicides.ytd_2025);
-            document.getElementById('homicideChange').innerHTML = this.formatChange(homicides.ytd_2026 - homicides.ytd_2025, ytdPctChange);
+        const picked = pinned.map(name => rows.find(s => s.offense_type === name)).filter(Boolean);
+        for (const { stat } of ranked) {
+            if (picked.length >= pinned.length + count) break;
+            const fam = family(stat.offense_type);
+            if (usedFamilies.has(fam)) continue;
+            usedFamilies.add(fam);
+            picked.push(stat);
         }
+        return picked;
+    }
+
+    changeClass(cur, prev) {
+        return cur > prev ? 'up' : (cur < prev ? 'down' : 'flat');
+    }
+
+    formatPctChange(cur, prev) {
+        if (cur === prev) return 'No change';
+        if (prev === 0) return `▲ ${this.fmt(cur)} (none last year)`;
+        const pct = Math.abs((cur - prev) / prev * 100);
+        const digits = pct < 10 ? 1 : 0;
+        return `${cur > prev ? '▲' : '▼'} ${pct.toFixed(digits)}%`;
+    }
+
+    renderTopNumbers() {
+        const grid = document.getElementById('statGrid');
+        if (!grid || !this.data) return;
+
+        grid.innerHTML = this.pickTopCategories().map(s => {
+            const featured = s.offense_type === 'Total Crime';
+            const weekCls = this.changeClass(s.seven_day_total, s.prev_seven_day_total);
+            return `
+                <div class="stat${featured ? ' featured' : ''}">
+                    <div class="stat-label">${s.offense_type}</div>
+                    <div class="stat-value">${this.fmt(s.ytd_2026)}</div>
+                    <div class="stat-change ${this.changeClass(s.ytd_2026, s.ytd_2025)}">
+                        ${this.formatPctChange(s.ytd_2026, s.ytd_2025)}
+                        <span class="vs">vs. ${this.fmt(s.ytd_2025)} in 2025</span>
+                    </div>
+                    <div class="stat-week">
+                        Last 7 days: <strong class="${weekCls}">${this.fmt(s.seven_day_total)}</strong>
+                        (prev. ${this.fmt(s.prev_seven_day_total)})
+                    </div>
+                </div>
+            `;
+        }).join('');
     }
 
     calculatePercentChange(current, previous) {
         if (previous === 0) return current > 0 ? 100 : 0;
         return ((current - previous) / previous * 100).toFixed(1);
-    }
-
-    formatCardValue(sevenDayCurrent, sevenDayPrevious, pct) {
-        const isDecrease = sevenDayCurrent < sevenDayPrevious;
-        const color = isDecrease ? '#059669' : (sevenDayCurrent > sevenDayPrevious ? '#dc2626' : '#64748b');
-
-        return `
-            <div style="display: flex; align-items: baseline; gap: 0.75rem;">
-                <span style="font-size: 2.5rem; font-weight: 700;">${sevenDayCurrent}</span>
-                <span style="font-size: 1.25rem; font-weight: 700; color: ${color};">
-                    ${pct > 0 ? '+' : ''}${pct}%
-                </span>
-            </div>
-            <div style="font-size: 0.875rem; color: #64748b; margin-top: 0.25rem;">
-                7-day total <span style="font-size: 0.75rem; opacity: 0.8;">(vs prev. 7 days)</span>
-            </div>
-        `;
-    }
-
-    formatYTDComparison(ytd2026, ytd2025) {
-        const pct = this.calculatePercentChange(ytd2026, ytd2025);
-        const isDecrease = ytd2026 < ytd2025;
-        const color = isDecrease ? '#059669' : (ytd2026 > ytd2025 ? '#dc2626' : '#64748b');
-
-        return `
-            <div style="font-size: 1.5rem; font-weight: 700;">${ytd2026}</div>
-        `;
-    }
-
-    formatChange(value, percentChange) {
-        if (value === 0) {
-            return '<span class="change-badge neutral">No Change</span>';
-        } else if (value < 0) {
-            return `<span class="change-badge positive arrow-down">${percentChange}% <span style="font-size: 0.875rem; opacity: 0.8;">(${value})</span></span>`;
-        } else {
-            return `<span class="change-badge negative arrow-up">+${percentChange}% <span style="font-size: 0.875rem; opacity: 0.8;">(+${value})</span></span>`;
-        }
     }
 
     renderCharts() {
@@ -570,15 +537,11 @@ class CrimeDashboard {
                 datasets: [{
                     label: '2026 YTD',
                     data: [totalCrime?.ytd_2026 || 0, violentCrime?.ytd_2026 || 0, propertyCrime?.ytd_2026 || 0],
-                    backgroundColor: 'rgba(0, 61, 165, 0.85)',
-                    borderColor: 'rgba(0, 61, 165, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.current
                 }, {
                     label: '2025 YTD',
                     data: [totalCrime?.ytd_2025 || 0, violentCrime?.ytd_2025 || 0, propertyCrime?.ytd_2025 || 0],
-                    backgroundColor: 'rgba(255, 184, 28, 0.75)',
-                    borderColor: 'rgba(255, 184, 28, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.previous
                 }]
             },
             options: {
@@ -610,9 +573,8 @@ class CrimeDashboard {
                     }
                 },
                 scales: {
-                    y: {
-                        beginAtZero: true
-                    }
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, border: { display: false } }
                 }
             }
         });
@@ -642,15 +604,11 @@ class CrimeDashboard {
                 datasets: [{
                     label: '2026 YTD',
                     data: stats.map(s => s?.ytd_2026 || 0),
-                    backgroundColor: 'rgba(0, 61, 165, 0.85)',
-                    borderColor: 'rgba(0, 61, 165, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.current
                 }, {
                     label: '2025 YTD',
                     data: stats.map(s => s?.ytd_2025 || 0),
-                    backgroundColor: 'rgba(255, 184, 28, 0.75)',
-                    borderColor: 'rgba(255, 184, 28, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.previous
                 }]
             },
             options: {
@@ -679,9 +637,8 @@ class CrimeDashboard {
                     }
                 },
                 scales: {
-                    y: {
-                        beginAtZero: true
-                    }
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, border: { display: false } }
                 }
             }
         });
@@ -700,15 +657,11 @@ class CrimeDashboard {
                 datasets: [{
                     label: '2026 YTD',
                     data: stats.map(s => s?.ytd_2026 || 0),
-                    backgroundColor: 'rgba(0, 61, 165, 0.85)',
-                    borderColor: 'rgba(0, 61, 165, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.current
                 }, {
                     label: '2025 YTD',
                     data: stats.map(s => s?.ytd_2025 || 0),
-                    backgroundColor: 'rgba(255, 184, 28, 0.75)',
-                    borderColor: 'rgba(255, 184, 28, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.previous
                 }]
             },
             options: {
@@ -737,9 +690,8 @@ class CrimeDashboard {
                     }
                 },
                 scales: {
-                    y: {
-                        beginAtZero: true
-                    }
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, border: { display: false } }
                 }
             }
         });
@@ -758,15 +710,11 @@ class CrimeDashboard {
                 datasets: [{
                     label: 'Last 7 Days',
                     data: [violentCrime?.seven_day_total || 0, propertyCrime?.seven_day_total || 0],
-                    backgroundColor: 'rgba(0, 61, 165, 0.85)',
-                    borderColor: 'rgba(0, 61, 165, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.current
                 }, {
                     label: 'Previous 7 Days',
                     data: [violentCrime?.prev_seven_day_total || 0, propertyCrime?.prev_seven_day_total || 0],
-                    backgroundColor: 'rgba(255, 184, 28, 0.75)',
-                    borderColor: 'rgba(255, 184, 28, 1)',
-                    borderWidth: 2
+                    backgroundColor: COLORS.previous
                 }]
             },
             options: {
@@ -793,9 +741,8 @@ class CrimeDashboard {
                     }
                 },
                 scales: {
-                    y: {
-                        beginAtZero: true
-                    }
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, border: { display: false } }
                 }
             }
         });
@@ -813,7 +760,7 @@ class CrimeDashboard {
         // Extract daily data from the last 7 days
         const dailyFields = Object.keys(totalCrime).filter(key => key.match(/^\d{4}-\d{2}-\d{2}$/));
         const labels = dailyFields.map(date => {
-            const d = new Date(date);
+            const d = new Date(date + 'T00:00:00');
             return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         });
 
@@ -828,39 +775,30 @@ class CrimeDashboard {
                 datasets: [{
                     label: 'Total Crime',
                     data: totalData,
-                    borderColor: 'rgba(0, 61, 165, 1)',
-                    backgroundColor: 'rgba(0, 61, 165, 0.15)',
-                    borderWidth: 3,
-                    tension: 0.3,
-                    fill: true,
-                    pointBackgroundColor: 'rgba(0, 61, 165, 1)',
+                    borderColor: COLORS.total,
+                    backgroundColor: COLORS.total,
+                    tension: 0.2,
+                    pointRadius: 4,
                     pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 4
+                    pointBorderWidth: 2
                 }, {
                     label: 'Violent Crime',
                     data: violentData,
-                    borderColor: 'rgba(220, 38, 38, 1)',
-                    backgroundColor: 'rgba(220, 38, 38, 0.1)',
-                    borderWidth: 2,
-                    tension: 0.3,
-                    fill: true,
-                    pointBackgroundColor: 'rgba(220, 38, 38, 1)',
+                    borderColor: COLORS.violent,
+                    backgroundColor: COLORS.violent,
+                    tension: 0.2,
+                    pointRadius: 4,
                     pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 3
+                    pointBorderWidth: 2
                 }, {
                     label: 'Property Crime',
                     data: propertyData,
-                    borderColor: 'rgba(255, 184, 28, 1)',
-                    backgroundColor: 'rgba(255, 184, 28, 0.15)',
-                    borderWidth: 2,
-                    tension: 0.3,
-                    fill: true,
-                    pointBackgroundColor: 'rgba(255, 184, 28, 1)',
+                    borderColor: COLORS.property,
+                    backgroundColor: COLORS.property,
+                    tension: 0.2,
+                    pointRadius: 4,
                     pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    pointRadius: 3
+                    pointBorderWidth: 2
                 }]
             },
             options: {
@@ -876,9 +814,8 @@ class CrimeDashboard {
                     }
                 },
                 scales: {
-                    y: {
-                        beginAtZero: true
-                    }
+                    x: { grid: { display: false } },
+                    y: { beginAtZero: true, border: { display: false } }
                 },
                 interaction: {
                     mode: 'nearest',
@@ -903,14 +840,16 @@ class CrimeDashboard {
             const weekChange = stat.seven_day_total - stat.prev_seven_day_total;
             const ytdPct = this.calculatePercentChange(stat.ytd_2026, stat.ytd_2025);
 
+            const rowClass = TOTAL_ROWS.has(stat.offense_type) ? 'total-row'
+                : (PARENTS[stat.offense_type] ? 'subcategory' : '');
             return `
-                <tr>
+                <tr class="${rowClass}">
                     <td class="offense-name">${stat.offense_type}</td>
-                    <td class="num-cell">${stat.seven_day_total}</td>
-                    <td class="num-cell">${stat.prev_seven_day_total}</td>
+                    <td class="num-cell">${this.fmt(stat.seven_day_total)}</td>
+                    <td class="num-cell">${this.fmt(stat.prev_seven_day_total)}</td>
                     <td class="num-cell">${this.formatTableChange(weekChange)}</td>
-                    <td class="num-cell"><strong>${stat.ytd_2026}</strong></td>
-                    <td class="num-cell">${stat.ytd_2025}</td>
+                    <td class="num-cell"><strong>${this.fmt(stat.ytd_2026)}</strong></td>
+                    <td class="num-cell">${this.fmt(stat.ytd_2025)}</td>
                     <td class="num-cell">${this.formatTableChangeWithPercent(ytdChange, ytdPct)}</td>
                 </tr>
             `;
@@ -919,21 +858,21 @@ class CrimeDashboard {
 
     formatTableChange(value) {
         if (value === 0) {
-            return '<span style="color: #64748b;">0</span>';
+            return '<span class="flat">0</span>';
         } else if (value < 0) {
-            return `<span style="color: #059669; font-weight: 600;">${value}</span>`;
+            return `<span class="down">${this.fmt(value)}</span>`;
         } else {
-            return `<span style="color: #dc2626; font-weight: 600;">+${value}</span>`;
+            return `<span class="up">+${this.fmt(value)}</span>`;
         }
     }
 
     formatTableChangeWithPercent(value, pct) {
         if (value === 0) {
-            return '<span style="color: #64748b;">0%</span>';
+            return '<span class="flat">0%</span>';
         } else if (value < 0) {
-            return `<span style="color: #059669; font-weight: 700;">${pct}% <span style="font-size: 0.875em; opacity: 0.7;">(${value})</span></span>`;
+            return `<span class="down">${pct}%</span> <span class="flat">(${this.fmt(value)})</span>`;
         } else {
-            return `<span style="color: #dc2626; font-weight: 700;">+${pct}% <span style="font-size: 0.875em; opacity: 0.7;">(+${value})</span></span>`;
+            return `<span class="up">+${pct}%</span> <span class="flat">(+${this.fmt(value)})</span>`;
         }
     }
 
@@ -959,9 +898,7 @@ class CrimeDashboard {
             'Stolen Vehicle', 'Property Crime Total'
         ];
 
-        return this.data.crime_statistics.filter(stat => {
-            // Skip header rows
-            if (typeof stat.seven_day_total === 'string') return false;
+        return this.getOffenseRows().filter(stat => {
 
             switch (category) {
                 case 'violent':
