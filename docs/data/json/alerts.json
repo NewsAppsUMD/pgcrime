@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T14:02:30.414190+00:00",
-  "as_of": "2026-12-24",
-  "last_report": "2026-12-24",
+  "generated_at": "2026-12-26T14:02:16.234699+00:00",
+  "as_of": "2026-12-25",
+  "last_report": "2026-12-25",
   "provisional": true,
   "method": {
     "windows": [
@@ -24,7 +24,31 @@
       "Sub-categories carry a parent; alerts for a parent and a sub-category that makes up most of it usually reflect the same incidents."
     ]
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "offense_type": "DV Assault (Other Weapon)",
+      "parent": "Domestic Violence",
+      "level": "elevated",
+      "window_days": 7,
+      "start": "2026-12-19",
+      "end": "2026-12-25",
+      "observed": 5,
+      "expected": 1.6,
+      "percent_change": 207.7,
+      "p_value": 0.02509,
+      "holidays": [
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve"
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day"
+        }
+      ],
+      "summary": "Elevated: DV Assault (Other Weapon): 5 in the last week vs. about 2 expected, +208%"
+    }
+  ],
   "categories": [
     {
       "offense_type": "Murder",
@@ -36,14 +60,14 @@
       "windows": [
         {
           "days": 7,
-          "end": "2026-12-24",
-          "start": "2026-12-18",
+          "end": "2026-12-25",
+          "start": "2026-12-19",
           "observed": 0
         },
         {
           "days": 28,
-          "end": "2026-12-24",
-          "start": "2026-11-27",
+          "end": "2026-12-25",
+          "start": "2026-11-28",
           "observed": 4
         }
       ]
@@ -52,46 +76,54 @@
       "offense_type": "Sex Offense",
       "parent": null,
       "ytd_2026": 262,
-      "ytd_2025": 281,
+      "ytd_2025": 282,
       "daily_rate": 0.59,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 4,
-          "expected": 4.2,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 2,
+          "expected": 4.5,
           "level": null,
-          "percent_change": -5.9,
-          "dispersion": 1.9,
+          "percent_change": -55.6,
+          "dispersion": 1.68,
           "test": "negative binomial",
-          "p_value": 0.54195,
+          "p_value": 0.88124,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 19,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 18,
           "expected": 16.0,
           "level": null,
-          "percent_change": 18.8,
-          "dispersion": 1.78,
+          "percent_change": 12.5,
+          "dispersion": 1.63,
           "test": "negative binomial",
-          "p_value": 0.29762,
+          "p_value": 0.35903,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -107,41 +139,49 @@
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 2,
-          "expected": 1.9,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 1,
+          "expected": 2.0,
           "level": null,
-          "percent_change": 6.7,
-          "dispersion": 1.69,
+          "percent_change": -50.0,
+          "dispersion": 1.51,
           "test": "negative binomial",
-          "p_value": 0.49338,
+          "p_value": 0.80094,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 11,
-          "expected": 8.0,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 10,
+          "expected": 8.2,
           "level": null,
-          "percent_change": 37.5,
-          "dispersion": 2.78,
+          "percent_change": 21.2,
+          "dispersion": 2.92,
           "test": "negative binomial",
-          "p_value": 0.2579,
+          "p_value": 0.34136,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -152,20 +192,20 @@
       "offense_type": "Fondling",
       "parent": "Sex Offense",
       "ytd_2026": 113,
-      "ytd_2025": 130,
-      "daily_rate": 0.29,
+      "ytd_2025": 131,
+      "daily_rate": 0.28,
       "method": "counts only (too rare to test)",
       "windows": [
         {
           "days": 7,
-          "end": "2026-12-24",
-          "start": "2026-12-18",
-          "observed": 2
+          "end": "2026-12-25",
+          "start": "2026-12-19",
+          "observed": 1
         },
         {
           "days": 28,
-          "end": "2026-12-24",
-          "start": "2026-11-27",
+          "end": "2026-12-25",
+          "start": "2026-11-28",
           "observed": 8
         }
       ]
@@ -174,46 +214,54 @@
       "offense_type": "Robbery",
       "parent": null,
       "ytd_2026": 389,
-      "ytd_2025": 671,
+      "ytd_2025": 672,
       "daily_rate": 1.16,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
           "observed": 6,
           "expected": 9.9,
           "level": null,
           "percent_change": -39.2,
-          "dispersion": 1.59,
+          "dispersion": 1.44,
           "test": "negative binomial",
-          "p_value": 0.87472,
+          "p_value": 0.88683,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 39,
-          "expected": 30.8,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 37,
+          "expected": 31.2,
           "level": null,
-          "percent_change": 26.8,
-          "dispersion": 1.11,
+          "percent_change": 18.4,
+          "dispersion": 1.48,
           "test": "negative binomial",
-          "p_value": 0.09583,
+          "p_value": 0.21373,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -230,14 +278,14 @@
       "windows": [
         {
           "days": 7,
-          "end": "2026-12-24",
-          "start": "2026-12-18",
+          "end": "2026-12-25",
+          "start": "2026-12-19",
           "observed": 0
         },
         {
           "days": 28,
-          "end": "2026-12-24",
-          "start": "2026-11-27",
+          "end": "2026-12-25",
+          "start": "2026-11-28",
           "observed": 4
         }
       ]
@@ -252,14 +300,14 @@
       "windows": [
         {
           "days": 7,
-          "end": "2026-12-24",
-          "start": "2026-12-18",
+          "end": "2026-12-25",
+          "start": "2026-12-19",
           "observed": 0
         },
         {
           "days": 28,
-          "end": "2026-12-24",
-          "start": "2026-11-27",
+          "end": "2026-12-25",
+          "start": "2026-11-28",
           "observed": 1
         }
       ]
@@ -273,41 +321,49 @@
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
           "observed": 5,
           "expected": 8.0,
           "level": null,
           "percent_change": -37.5,
-          "dispersion": 1.71,
+          "dispersion": 1.61,
           "test": "negative binomial",
-          "p_value": 0.82933,
+          "p_value": 0.83858,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 29,
-          "expected": 22.8,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 27,
+          "expected": 23.2,
           "level": null,
-          "percent_change": 27.5,
-          "dispersion": 2.36,
+          "percent_change": 16.1,
+          "dispersion": 3.02,
           "test": "negative binomial",
-          "p_value": 0.20586,
+          "p_value": 0.31796,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -318,20 +374,20 @@
       "offense_type": "Carjacking",
       "parent": null,
       "ytd_2026": 66,
-      "ytd_2025": 141,
+      "ytd_2025": 142,
       "daily_rate": 0.21,
       "method": "counts only (too rare to test)",
       "windows": [
         {
           "days": 7,
-          "end": "2026-12-24",
-          "start": "2026-12-18",
+          "end": "2026-12-25",
+          "start": "2026-12-19",
           "observed": 1
         },
         {
           "days": 28,
-          "end": "2026-12-24",
-          "start": "2026-11-27",
+          "end": "2026-12-25",
+          "start": "2026-11-28",
           "observed": 5
         }
       ]
@@ -339,47 +395,55 @@
     {
       "offense_type": "Assault",
       "parent": null,
-      "ytd_2026": 1534,
-      "ytd_2025": 1624,
-      "daily_rate": 3.98,
+      "ytd_2026": 1543,
+      "ytd_2025": 1629,
+      "daily_rate": 4.01,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 24,
-          "expected": 27.2,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 30,
+          "expected": 27.0,
           "level": null,
-          "percent_change": -11.9,
+          "percent_change": 11.1,
           "dispersion": 1.0,
           "test": "poisson",
-          "p_value": 0.75897,
+          "p_value": 0.30653,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 103,
-          "expected": 113.5,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 107,
+          "expected": 113.8,
           "level": null,
-          "percent_change": -9.3,
-          "dispersion": 2.0,
+          "percent_change": -5.9,
+          "dispersion": 1.84,
           "test": "negative binomial",
-          "p_value": 0.76278,
+          "p_value": 0.6837,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -389,47 +453,55 @@
     {
       "offense_type": "Non-Fatal Shooting",
       "parent": "Assault",
-      "ytd_2026": 132,
-      "ytd_2025": 175,
+      "ytd_2026": 133,
+      "ytd_2025": 176,
       "daily_rate": 0.39,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
           "observed": 5,
-          "expected": 1.9,
+          "expected": 2.0,
           "level": null,
-          "percent_change": 166.7,
-          "dispersion": 1.45,
+          "percent_change": 150.0,
+          "dispersion": 1.14,
           "test": "negative binomial",
-          "p_value": 0.07339,
+          "p_value": 0.0645,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 6,
-          "expected": 12.2,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 7,
+          "expected": 12.0,
           "level": null,
-          "percent_change": -51.0,
-          "dispersion": 2.5,
+          "percent_change": -41.7,
+          "dispersion": 2.43,
           "test": "negative binomial",
-          "p_value": 0.91004,
+          "p_value": 0.8542,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -439,47 +511,55 @@
     {
       "offense_type": "Assault (Other Weapon)",
       "parent": "Assault",
-      "ytd_2026": 359,
-      "ytd_2025": 365,
-      "daily_rate": 0.9,
+      "ytd_2026": 362,
+      "ytd_2025": 367,
+      "daily_rate": 0.92,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 3,
-          "expected": 6.9,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 6,
+          "expected": 6.6,
           "level": null,
-          "percent_change": -56.4,
+          "percent_change": -9.4,
           "dispersion": 1.0,
           "test": "poisson",
-          "p_value": 0.96744,
+          "p_value": 0.64887,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 16,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 19,
           "expected": 27.5,
           "level": null,
-          "percent_change": -41.8,
+          "percent_change": -30.9,
           "dispersion": 1.0,
           "test": "poisson",
-          "p_value": 0.99306,
+          "p_value": 0.96339,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -489,47 +569,55 @@
     {
       "offense_type": "Assault (No Weapon)",
       "parent": "Assault",
-      "ytd_2026": 1043,
-      "ytd_2025": 1084,
-      "daily_rate": 2.69,
+      "ytd_2026": 1048,
+      "ytd_2025": 1086,
+      "daily_rate": 2.7,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 16,
-          "expected": 18.5,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 19,
+          "expected": 18.4,
           "level": null,
-          "percent_change": -13.5,
-          "dispersion": 1.16,
-          "test": "negative binomial",
-          "p_value": 0.73259,
+          "percent_change": 3.4,
+          "dispersion": 1.0,
+          "test": "poisson",
+          "p_value": 0.47281,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
           "observed": 81,
-          "expected": 73.8,
+          "expected": 74.2,
           "level": null,
-          "percent_change": 9.8,
-          "dispersion": 1.69,
+          "percent_change": 9.1,
+          "dispersion": 1.63,
           "test": "negative binomial",
-          "p_value": 0.26538,
+          "p_value": 0.27716,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -539,47 +627,55 @@
     {
       "offense_type": "Domestic Violence",
       "parent": null,
-      "ytd_2026": 1322,
-      "ytd_2025": 1186,
-      "daily_rate": 3.52,
+      "ytd_2026": 1329,
+      "ytd_2025": 1194,
+      "daily_rate": 3.54,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 25,
-          "expected": 24.1,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 30,
+          "expected": 24.0,
           "level": null,
-          "percent_change": 3.6,
-          "dispersion": 1.24,
+          "percent_change": 25.0,
+          "dispersion": 1.13,
           "test": "negative binomial",
-          "p_value": 0.45478,
+          "p_value": 0.14569,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 101,
-          "expected": 98.0,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 102,
+          "expected": 98.2,
           "level": null,
-          "percent_change": 3.1,
-          "dispersion": 3.08,
+          "percent_change": 3.8,
+          "dispersion": 2.84,
           "test": "negative binomial",
-          "p_value": 0.42375,
+          "p_value": 0.4054,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -596,14 +692,14 @@
       "windows": [
         {
           "days": 7,
-          "end": "2026-12-24",
-          "start": "2026-12-18",
+          "end": "2026-12-25",
+          "start": "2026-12-19",
           "observed": 0
         },
         {
           "days": 28,
-          "end": "2026-12-24",
-          "start": "2026-11-27",
+          "end": "2026-12-25",
+          "start": "2026-11-28",
           "observed": 1
         }
       ]
@@ -611,47 +707,55 @@
     {
       "offense_type": "DV Assault (Other Weapon)",
       "parent": "Domestic Violence",
-      "ytd_2026": 143,
+      "ytd_2026": 145,
       "ytd_2025": 147,
-      "daily_rate": 0.34,
+      "daily_rate": 0.35,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 3,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 5,
           "expected": 1.6,
-          "level": null,
-          "percent_change": 84.6,
+          "level": "elevated",
+          "percent_change": 207.7,
           "dispersion": 1.0,
           "test": "poisson",
-          "p_value": 0.22312,
+          "p_value": 0.02509,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 9,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 10,
           "expected": 9.8,
           "level": null,
-          "percent_change": -7.7,
-          "dispersion": 1.81,
+          "percent_change": 2.6,
+          "dispersion": 1.89,
           "test": "negative binomial",
-          "p_value": 0.57996,
+          "p_value": 0.47998,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -661,47 +765,55 @@
     {
       "offense_type": "DV Assault (No Weapon)",
       "parent": "Domestic Violence",
-      "ytd_2026": 1167,
-      "ytd_2025": 1028,
-      "daily_rate": 3.13,
+      "ytd_2026": 1172,
+      "ytd_2025": 1036,
+      "daily_rate": 3.14,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 22,
-          "expected": 22.4,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 25,
+          "expected": 22.2,
           "level": null,
-          "percent_change": -1.7,
-          "dispersion": 1.28,
+          "percent_change": 12.4,
+          "dispersion": 1.19,
           "test": "negative binomial",
-          "p_value": 0.5461,
+          "p_value": 0.31817,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
           "observed": 91,
-          "expected": 86.8,
+          "expected": 87.0,
           "level": null,
-          "percent_change": 4.9,
-          "dispersion": 2.51,
+          "percent_change": 4.6,
+          "dispersion": 2.35,
           "test": "negative binomial",
-          "p_value": 0.38343,
+          "p_value": 0.38773,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -711,47 +823,55 @@
     {
       "offense_type": "Violent Crime Total",
       "parent": null,
-      "ytd_2026": 3552,
-      "ytd_2025": 3822,
-      "daily_rate": 9.38,
+      "ytd_2026": 3568,
+      "ytd_2025": 3837,
+      "daily_rate": 9.42,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 59,
-          "expected": 66.9,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 68,
+          "expected": 66.8,
           "level": null,
-          "percent_change": -11.8,
+          "percent_change": 1.9,
           "dispersion": 1.0,
           "test": "poisson",
-          "p_value": 0.84751,
+          "p_value": 0.4554,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 266,
-          "expected": 261.8,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 268,
+          "expected": 262.8,
           "level": null,
-          "percent_change": 1.6,
+          "percent_change": 2.0,
           "dispersion": 1.0,
           "test": "poisson",
-          "p_value": 0.40458,
+          "p_value": 0.38117,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -761,47 +881,55 @@
     {
       "offense_type": "Burglary",
       "parent": null,
-      "ytd_2026": 675,
-      "ytd_2025": 880,
-      "daily_rate": 1.72,
+      "ytd_2026": 677,
+      "ytd_2025": 882,
+      "daily_rate": 1.71,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
           "observed": 10,
-          "expected": 11.0,
+          "expected": 10.5,
           "level": null,
-          "percent_change": -9.1,
-          "dispersion": 1.4,
+          "percent_change": -4.8,
+          "dispersion": 1.77,
           "test": "negative binomial",
-          "p_value": 0.62407,
+          "p_value": 0.55486,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 36,
-          "expected": 51.2,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 37,
+          "expected": 50.5,
           "level": null,
-          "percent_change": -29.8,
+          "percent_change": -26.7,
           "dispersion": 1.0,
           "test": "poisson",
-          "p_value": 0.98943,
+          "p_value": 0.97976,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -811,47 +939,55 @@
     {
       "offense_type": "Commercial Burglary",
       "parent": "Burglary",
-      "ytd_2026": 269,
+      "ytd_2026": 270,
       "ytd_2025": 374,
       "daily_rate": 0.78,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 4,
-          "expected": 5.6,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 5,
+          "expected": 5.1,
           "level": null,
-          "percent_change": -28.9,
-          "dispersion": 1.55,
+          "percent_change": -2.4,
+          "dispersion": 2.22,
           "test": "negative binomial",
-          "p_value": 0.74739,
+          "p_value": 0.50658,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 14,
-          "expected": 23.8,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 15,
+          "expected": 23.5,
           "level": null,
-          "percent_change": -41.1,
-          "dispersion": 2.23,
+          "percent_change": -36.2,
+          "dispersion": 2.56,
           "test": "negative binomial",
-          "p_value": 0.93624,
+          "p_value": 0.88817,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -861,47 +997,55 @@
     {
       "offense_type": "Residential Burglary",
       "parent": "Burglary",
-      "ytd_2026": 394,
-      "ytd_2025": 494,
-      "daily_rate": 0.91,
+      "ytd_2026": 395,
+      "ytd_2025": 495,
+      "daily_rate": 0.9,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 6,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 5,
           "expected": 5.1,
           "level": null,
-          "percent_change": 17.1,
-          "dispersion": 1.51,
+          "percent_change": -2.4,
+          "dispersion": 1.35,
           "test": "negative binomial",
-          "p_value": 0.39946,
+          "p_value": 0.55303,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
           "observed": 21,
-          "expected": 26.8,
+          "expected": 26.2,
           "level": null,
-          "percent_change": -21.5,
-          "dispersion": 1.47,
+          "percent_change": -20.0,
+          "dispersion": 1.4,
           "test": "negative binomial",
-          "p_value": 0.84152,
+          "p_value": 0.8277,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -912,20 +1056,20 @@
       "offense_type": "Other Burglary",
       "parent": "Burglary",
       "ytd_2026": 12,
-      "ytd_2025": 12,
+      "ytd_2025": 13,
       "daily_rate": 0.03,
       "method": "counts only (too rare to test)",
       "windows": [
         {
           "days": 7,
-          "end": "2026-12-24",
-          "start": "2026-12-18",
+          "end": "2026-12-25",
+          "start": "2026-12-19",
           "observed": 0
         },
         {
           "days": 28,
-          "end": "2026-12-24",
-          "start": "2026-11-27",
+          "end": "2026-12-25",
+          "start": "2026-11-28",
           "observed": 1
         }
       ]
@@ -933,47 +1077,55 @@
     {
       "offense_type": "Larceny",
       "parent": null,
-      "ytd_2026": 8779,
-      "ytd_2025": 9509,
-      "daily_rate": 22.84,
+      "ytd_2026": 8793,
+      "ytd_2025": 9519,
+      "daily_rate": 22.77,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 151,
-          "expected": 168.4,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 148,
+          "expected": 167.6,
           "level": null,
-          "percent_change": -10.3,
-          "dispersion": 2.46,
+          "percent_change": -11.7,
+          "dispersion": 2.66,
           "test": "negative binomial",
-          "p_value": 0.80858,
+          "p_value": 0.8293,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 655,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 646,
           "expected": 635.5,
           "level": null,
-          "percent_change": 3.1,
-          "dispersion": 6.08,
+          "percent_change": 1.7,
+          "dispersion": 6.03,
           "test": "negative binomial",
-          "p_value": 0.36968,
+          "p_value": 0.42444,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -983,47 +1135,55 @@
     {
       "offense_type": "Theft from Auto",
       "parent": "Larceny",
-      "ytd_2026": 4328,
-      "ytd_2025": 5569,
-      "daily_rate": 11.61,
+      "ytd_2026": 4332,
+      "ytd_2025": 5575,
+      "daily_rate": 11.52,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 63,
-          "expected": 85.8,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 61,
+          "expected": 85.2,
           "level": null,
-          "percent_change": -26.5,
-          "dispersion": 3.24,
+          "percent_change": -28.4,
+          "dispersion": 3.59,
           "test": "negative binomial",
-          "p_value": 0.92836,
+          "p_value": 0.93241,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 321,
-          "expected": 326.0,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 318,
+          "expected": 323.8,
           "level": null,
-          "percent_change": -1.5,
-          "dispersion": 10.1,
+          "percent_change": -1.8,
+          "dispersion": 9.84,
           "test": "negative binomial",
-          "p_value": 0.51616,
+          "p_value": 0.5224,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -1033,47 +1193,55 @@
     {
       "offense_type": "Other Theft",
       "parent": "Larceny",
-      "ytd_2026": 4451,
-      "ytd_2025": 3940,
-      "daily_rate": 11.23,
+      "ytd_2026": 4461,
+      "ytd_2025": 3944,
+      "daily_rate": 11.25,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 88,
-          "expected": 82.6,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 87,
+          "expected": 82.4,
           "level": null,
-          "percent_change": 6.5,
-          "dispersion": 1.63,
+          "percent_change": 5.6,
+          "dispersion": 1.6,
           "test": "negative binomial",
-          "p_value": 0.32737,
+          "p_value": 0.34923,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 334,
-          "expected": 309.5,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 328,
+          "expected": 311.8,
           "level": null,
-          "percent_change": 7.9,
-          "dispersion": 2.58,
+          "percent_change": 5.2,
+          "dispersion": 2.45,
           "test": "negative binomial",
-          "p_value": 0.1957,
+          "p_value": 0.27904,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -1083,47 +1251,55 @@
     {
       "offense_type": "Stolen Vehicle",
       "parent": null,
-      "ytd_2026": 3615,
-      "ytd_2025": 4585,
-      "daily_rate": 9.27,
+      "ytd_2026": 3622,
+      "ytd_2025": 4594,
+      "daily_rate": 9.28,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 70,
-          "expected": 62.4,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 72,
+          "expected": 62.1,
           "level": null,
-          "percent_change": 12.2,
-          "dispersion": 1.53,
+          "percent_change": 15.9,
+          "dispersion": 1.37,
           "test": "negative binomial",
-          "p_value": 0.22805,
+          "p_value": 0.15449,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 256,
-          "expected": 260.5,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 252,
+          "expected": 261.8,
           "level": null,
-          "percent_change": -1.7,
-          "dispersion": 2.13,
+          "percent_change": -3.7,
+          "dispersion": 1.98,
           "test": "negative binomial",
-          "p_value": 0.57532,
+          "p_value": 0.66732,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -1133,47 +1309,55 @@
     {
       "offense_type": "Property Crime Total",
       "parent": null,
-      "ytd_2026": 13069,
-      "ytd_2025": 14974,
-      "daily_rate": 33.83,
+      "ytd_2026": 13092,
+      "ytd_2025": 14995,
+      "daily_rate": 33.76,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 231,
-          "expected": 241.8,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 230,
+          "expected": 240.2,
           "level": null,
-          "percent_change": -4.4,
-          "dispersion": 1.96,
+          "percent_change": -4.3,
+          "dispersion": 2.36,
           "test": "negative binomial",
-          "p_value": 0.69165,
+          "p_value": 0.66663,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 947,
-          "expected": 947.3,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 935,
+          "expected": 947.8,
           "level": null,
-          "percent_change": -0.0,
-          "dispersion": 4.97,
+          "percent_change": -1.3,
+          "dispersion": 4.66,
           "test": "negative binomial",
-          "p_value": 0.4957,
+          "p_value": 0.57112,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
@@ -1183,47 +1367,55 @@
     {
       "offense_type": "Total Crime",
       "parent": null,
-      "ytd_2026": 16621,
-      "ytd_2025": 18796,
-      "daily_rate": 43.21,
+      "ytd_2026": 16660,
+      "ytd_2025": 18832,
+      "daily_rate": 43.18,
       "windows": [
         {
           "days": 7,
-          "start": "2026-12-18",
-          "end": "2026-12-24",
-          "baseline_start": "2026-10-23",
-          "baseline_end": "2026-12-17",
-          "observed": 290,
-          "expected": 308.6,
+          "start": "2026-12-19",
+          "end": "2026-12-25",
+          "baseline_start": "2026-10-24",
+          "baseline_end": "2026-12-18",
+          "observed": 298,
+          "expected": 307.0,
           "level": null,
-          "percent_change": -6.0,
-          "dispersion": 1.73,
+          "percent_change": -2.9,
+          "dispersion": 1.82,
           "test": "negative binomial",
-          "p_value": 0.79476,
+          "p_value": 0.65021,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         },
         {
           "days": 28,
-          "start": "2026-11-27",
-          "end": "2026-12-24",
-          "baseline_start": "2026-08-07",
-          "baseline_end": "2026-11-26",
-          "observed": 1213,
-          "expected": 1209.0,
+          "start": "2026-11-28",
+          "end": "2026-12-25",
+          "baseline_start": "2026-08-08",
+          "baseline_end": "2026-11-27",
+          "observed": 1203,
+          "expected": 1210.5,
           "level": null,
-          "percent_change": 0.3,
-          "dispersion": 4.21,
+          "percent_change": -0.6,
+          "dispersion": 4.03,
           "test": "negative binomial",
-          "p_value": 0.47354,
+          "p_value": 0.53897,
           "holidays": [
             {
               "date": "2026-12-24",
               "name": "Christmas Eve"
+            },
+            {
+              "date": "2026-12-25",
+              "name": "Christmas Day"
             }
           ]
         }
